@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In / Create Account</title>
+
+<!-- Link to the separate CSS file (must be in the same folder) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-card">
+  <h1 class="brand">Welcome</h1>
+  <p class="subtitle">Sign in to your account, or create a new one.</p>
+
+  <!-- Tab buttons that switch between the two forms -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="loginTabBtn">Log In</button>
+    <button type="button" class="tab-btn" id="signupTabBtn">Sign Up</button>
+  </div>
+
+  <!-- ===================== LOGIN FORM ===================== -->
+  <form id="loginForm" class="active-form" novalidate>
+    <div class="field">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="username">
+      <span class="hint" id="loginEmailHint"></span>
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+      <span class="hint" id="loginPasswordHint"></span>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="rememberMe"> Remember me
+    </label>
+
+    <button type="submit" class="submit-btn" id="loginSubmitBtn" disabled>Log In</button>
+    <div class="banner" id="loginBanner"></div>
+  </form>
+
+  <!-- ===================== SIGN UP FORM ===================== -->
+  <form id="signupForm" novalidate>
+    <div class="field">
+      <label for="signupName">Full name</label>
+      <input type="text" id="signupName" placeholder="Jane Doe" autocomplete="name">
+      <span class="hint" id="signupNameHint"></span>
+    </div>
+
+    <div class="field">
+      <label for="signupEmail">Email</label>
+      <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+      <span class="hint" id="signupEmailHint"></span>
+    </div>
+
+    <div class="field">
+      <label for="signupPassword">Password</label>
+      <input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password">
+      <!-- visual strength bar, filled in live by JS -->
+      <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+      <span class="hint" id="signupPasswordHint"></span>
+    </div>
+
+    <div class="field">
+      <label for="signupConfirm">Confirm password</label>
+      <input type="password" id="signupConfirm" placeholder="Re-enter your password" autocomplete="new-password">
+      <span class="hint" id="signupConfirmHint"></span>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="agreeTerms"> I agree to the Terms & Privacy Policy
+    </label>
+
+    <button type="submit" class="submit-btn" id="signupSubmitBtn" disabled>Create Account</button>
+    <div class="banner" id="signupBanner"></div>
+  </form>
+</div>
+
+<!-- Link to the separate JS file (must be in the same folder) -->
+<script src="script.js"></script>
+</body>
+</html>

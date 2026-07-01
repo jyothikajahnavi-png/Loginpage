@@ -1,0 +1,198 @@
+/* ============================================================
+   DESIGN TOKENS
+   A small, deliberate palette: deep ink-navy background,
+   warm amber accent for actions, soft mint for "success" states,
+   coral for "error" states. Keeps the form feeling calm and
+   trustworthy rather than loud.
+   ============================================================ */
+:root{
+  --ink-900: #0f1424;
+  --ink-800: #161d33;
+  --ink-700: #1f2944;
+  --paper:   #f6f3ec;
+  --amber:   #e8a23d;
+  --amber-dark: #c8822a;
+  --mint:    #5fbf8f;
+  --coral:   #e2685c;
+  --muted:   #8a93ab;
+  --font-display: 'Georgia', 'Iowan Old Style', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, #1b2440 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, #1a2238 0%, transparent 45%),
+    var(--ink-900);
+  font-family: var(--font-body);
+  padding: 24px;
+}
+
+/* ---------- Card shell ---------- */
+.auth-card{
+  width: 100%;
+  max-width: 420px;
+  background: var(--ink-800);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px;
+  padding: 40px 36px 32px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* thin amber-to-mint rule at the top — the one "signature" accent */
+.auth-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  background: linear-gradient(90deg, var(--amber), var(--mint));
+}
+
+.brand{
+  font-family: var(--font-display);
+  color: var(--paper);
+  font-size: 26px;
+  margin: 0 0 4px;
+  letter-spacing: 0.3px;
+}
+.subtitle{
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+/* ---------- Tab toggle between Login / Sign up ---------- */
+.tabs{
+  display:flex;
+  background: var(--ink-700);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.tab-btn{
+  flex:1;
+  border:none;
+  background:transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+  border-radius: 7px;
+  cursor:pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.tab-btn.active{
+  background: var(--amber);
+  color: var(--ink-900);
+}
+
+/* ---------- Form fields ---------- */
+/* Both forms exist in the HTML at all times; JS toggles which
+   one is visible by adding/removing the .active-form class. */
+form{ display:none; flex-direction: column; gap: 18px; }
+form.active-form{ display:flex; }
+
+.field{ display:flex; flex-direction:column; gap:6px; }
+
+label{
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+input{
+  background: var(--ink-700);
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: var(--paper);
+  font-size: 14px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+input::placeholder{ color: #5b6480; }
+input:focus{ border-color: var(--amber); }
+
+/* state classes toggled live by JavaScript as the user types */
+input.valid{ border-color: var(--mint); }
+input.invalid{ border-color: var(--coral); }
+
+/* small helper / error text under each field */
+.hint{
+  font-size: 12px;
+  min-height: 16px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.hint.error{ color: var(--coral); }
+.hint.success{ color: var(--mint); }
+
+/* ---------- Password strength meter ---------- */
+.strength-track{
+  height: 5px;
+  border-radius: 4px;
+  background: var(--ink-700);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.strength-fill{
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: var(--coral);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+/* ---------- Submit button ---------- */
+.submit-btn{
+  margin-top: 6px;
+  background: var(--amber);
+  color: var(--ink-900);
+  border:none;
+  border-radius: 9px;
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
+}
+.submit-btn:hover:not(:disabled){ background: var(--amber-dark); }
+.submit-btn:active:not(:disabled){ transform: scale(0.98); }
+.submit-btn:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* generic banner shown after a successful "real" submit */
+.banner{
+  display:none;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align:center;
+}
+.banner.show{ display:block; }
+.banner.ok{ background: rgba(95,191,143,0.15); color: var(--mint); }
+.banner.bad{ background: rgba(226,104,92,0.15); color: var(--coral); }
+
+.checkbox-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.checkbox-row input{ width:auto; padding:0; accent-color: var(--amber); }
